@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixora — Zamonaviy smartfonlar va aksessuarlar do'koni</title>
+  <meta name="description" content="Pixora — eng so'nggi smartfonlar, original aksessuarlar, texnik taqqoslash, muddatli to'lov hisob-kitobi va eski telefonni almashtirish xizmati.">
+  <meta property="og:title" content="Pixora — Zamonaviy smartfonlar do'koni">
+  <meta property="og:description" content="Flagman smartfonlar, original aksessuarlar va qulay almashtirish xizmatlari.">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" type="image/jpg" href="imgs/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <div id="loader">
+    <div class="half top"></div>
+    <div class="half bottom"></div>
+    <div class="loader-box">
+      <div class="phone">
+        <div class="phone-screen">
+          <div id="barFill"></div>
+          <i class="fa-solid fa-bolt bolt-icon"></i>
+        </div>
+      </div>
+      <div class="percent"></div>
+      <div class="loader-brand">PIXORA</div>
+      <div class="loader-status"><i class="fa-solid fa-microchip"></i> Tizim yuklanmoqda...</div>
+    </div>
+  </div>
+
+  <header id="header">
+    <a href="#hero" class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+      <span class="logo-text">Pixora</span>
+    </a>
+
+    <nav id="nav">
+      <a href="#telefonlar" onclick="closePanels()">Telefonlar</a>
+      <a href="#taqqoslash" onclick="closePanels()">Taqqoslash</a>
+      <a href="#aksessuarlar" onclick="closePanels()">Aksessuarlar</a>
+      <a href="#xizmatlar" onclick="closePanels()">Xizmatlar</a>
+      <a href="#almashtirish" onclick="closePanels()">Almashtirish</a>
+      <a href="#aloqa" onclick="closePanels()">Aloqa</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleMenu('cart')" aria-label="Savat">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Savat</span>
+        <span id="cartCount">0</span>
+      </button>
+      <button class="burger-btn" onclick="toggleMenu('nav')" aria-label="Menyu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <img class="hero-bg" src="imgs/hero.jpg" alt="rasm" onerror="this.remove()">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill">01 / Yangi Avlod Smartfonlari</span>
+          <h1 class="hero-title">Tezlik va <span class="text-grad">aniqlik</span> bir qurilmada</h1>
+          <p class="hero-desc">Eng so'nggi flagman smartfonlar, original aksessuarlar, qulay muddatli to'lov hisob-kitobi hamda eski qurilmangizni yangisiga almashtirish xizmati.</p>
+          <div class="hero-btns">
+            <a href="#telefonlar" class="btn btn-primary"><i class="fa-solid fa-mobile-screen"></i> Katalogga o'tish</a>
+            <a href="#almashtirish" class="btn btn-glass"><i class="fa-solid fa-rotate"></i> Eski telefonni almashtirish</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong class="num">12+</strong>
+              <span>Yangi modellar</span>
+            </div>
+            <div class="stat-item">
+              <strong class="num">12 oy</strong>
+              <span>Rasmiy kafolat</span>
+            </div>
+            <div class="stat-item">
+              <strong class="num">2 soat</strong>
+              <span>Tezkor yetkazish</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-badges">
+          <div class="float-badge glass"><i class="fa-solid fa-shield-halved"></i> 100% Original IMEI ro'yxatdan o'tgan</div>
+          <div class="float-badge glass"><i class="fa-solid fa-percent"></i> 3, 6 va 12 oylik hisob-kitob</div>
+          <div class="float-badge glass"><i class="fa-solid fa-truck-fast"></i> Toshkent bo'ylab bepul kuryer</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="fa-solid fa-shield-halved"></i> Rasmiy <b>12 oylik</b> kafolat</span>
+          <span class="marquee-item"><i class="fa-solid fa-truck-fast"></i> Toshkent bo'ylab <b>2 soatda</b> yetkazish</span>
+          <span class="marquee-item"><i class="fa-solid fa-rotate"></i> <b>Trade-In</b> eski telefonni yangisiga almashtirish</span>
+          <span class="marquee-item"><i class="fa-solid fa-microchip"></i> Faqat <b>original</b> va IMEI tasdiqlangan qurilmalar</span>
+          <span class="marquee-item"><i class="fa-solid fa-headset"></i> <b>09:00 - 21:00</b> texnik maslahat markazi</span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="fa-solid fa-shield-halved"></i> Rasmiy <b>12 oylik</b> kafolat</span>
+          <span class="marquee-item"><i class="fa-solid fa-truck-fast"></i> Toshkent bo'ylab <b>2 soatda</b> yetkazish</span>
+          <span class="marquee-item"><i class="fa-solid fa-rotate"></i> <b>Trade-In</b> eski telefonni yangisiga almashtirish</span>
+          <span class="marquee-item"><i class="fa-solid fa-microchip"></i> Faqat <b>original</b> va IMEI tasdiqlangan qurilmalar</span>
+          <span class="marquee-item"><i class="fa-solid fa-headset"></i> <b>09:00 - 21:00</b> texnik maslahat markazi</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="telefonlar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">02 / Katalog</span>
+          <h2 class="section-title">Mashhur <span class="text-outline">smartfonlar</span></h2>
+          <p class="section-desc">Brend bo'yicha saralang, nom orqali qidiring yoki narx tartibida ko'rib chiqing.</p>
+        </div>
+
+        <div class="catalog-bar glass">
+          <div class="filter-group">
+            <button class="filter-btn" onclick="filterPhone('all')">Barchasi</button>
+            <button class="filter-btn" onclick="filterPhone('apple')">Apple</button>
+            <button class="filter-btn" onclick="filterPhone('samsung')">Samsung</button>
+            <button class="filter-btn" onclick="filterPhone('xiaomi')">Xiaomi</button>
+            <button class="filter-btn" onclick="filterPhone('honor')">Honor</button>
+            <button class="filter-btn" onclick="filterPhone('infinix')">Infinix</button>
+          </div>
+
+          <div class="control-group">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="Model nomini yozing..." oninput="searchPhones(this.value)" aria-label="Qidiruv">
+            </div>
+            <select onchange="sortPhones(this.value)" aria-label="Saralash">
+              <option value="default">Tartib: Standart</option>
+              <option value="low">Narx: Arzondan qimmatga</option>
+              <option value="high">Narx: Qimmatdan arzonga</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="phoneGrid" class="phone-grid">
+          <article class="phone-card glass" data-type="apple" data-name="iPhone 15 Pro" data-price="14500000" data-order="1">
+            <div class="phone-shot">
+              <span class="brand-chip">Apple</span>
+              <img src="imgs/tel01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>iPhone 15 Pro</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> A17 Pro</span>
+                <span><i class="fa-solid fa-memory"></i> 256 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 48 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-titanium"></span>
+                  <span class="dot dot-blue"></span>
+                  <span class="dot dot-black"></span>
+                </div>
+                <strong class="price num">14 500 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-1" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="iPhone 15 Pro" data-price="14500000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="apple" data-name="iPhone 14" data-price="9800000" data-order="2">
+            <div class="phone-shot">
+              <span class="brand-chip">Apple</span>
+              <img src="imgs/tel02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>iPhone 14</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> A15 Bionic</span>
+                <span><i class="fa-solid fa-memory"></i> 128 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 12 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-sky"></span>
+                  <span class="dot dot-purple"></span>
+                  <span class="dot dot-white"></span>
+                </div>
+                <strong class="price num">9 800 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-2" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="iPhone 14" data-price="9800000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="samsung" data-name="Galaxy S24 Ultra" data-price="16900000" data-order="3">
+            <div class="phone-shot">
+              <span class="brand-chip">Samsung</span>
+              <img src="imgs/tel03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Galaxy S24 Ultra</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 8 Gen 3</span>
+                <span><i class="fa-solid fa-memory"></i> 512 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 200 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-gray"></span>
+                  <span class="dot dot-black"></span>
+                  <span class="dot dot-violet"></span>
+                </div>
+                <strong class="price num">16 900 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-3" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Galaxy S24 Ultra" data-price="16900000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="samsung" data-name="Galaxy A55" data-price="5200000" data-order="4">
+            <div class="phone-shot">
+              <span class="brand-chip">Samsung</span>
+              <img src="imgs/tel04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Galaxy A55</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> Exynos 1480</span>
+                <span><i class="fa-solid fa-memory"></i> 256 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 50 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-ice"></span>
+                  <span class="dot dot-navy"></span>
+                  <span class="dot dot-lilac"></span>
+                </div>
+                <strong class="price num">5 200 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-4" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Galaxy A55" data-price="5200000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="xiaomi" data-name="Xiaomi 14" data-price="11200000" data-order="5">
+            <div class="phone-shot">
+              <span class="brand-chip">Xiaomi</span>
+              <img src="imgs/tel05.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Xiaomi 14</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 8 Gen 3</span>
+                <span><i class="fa-solid fa-memory"></i> 512 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 50 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-black"></span>
+                  <span class="dot dot-white"></span>
+                  <span class="dot dot-mint"></span>
+                </div>
+                <strong class="price num">11 200 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-5" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Xiaomi 14" data-price="11200000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="xiaomi" data-name="Redmi Note 13 Pro" data-price="3900000" data-order="6">
+            <div class="phone-shot">
+              <span class="brand-chip">Xiaomi</span>
+              <img src="imgs/tel06.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Redmi Note 13 Pro</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 7s Gen 2</span>
+                <span><i class="fa-solid fa-memory"></i> 256 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 200 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-black"></span>
+                  <span class="dot dot-purple"></span>
+                  <span class="dot dot-teal"></span>
+                </div>
+                <strong class="price num">3 900 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-6" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Redmi Note 13 Pro" data-price="3900000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="honor" data-name="Honor 200" data-price="6400000" data-order="7">
+            <div class="phone-shot">
+              <span class="brand-chip">Honor</span>
+              <img src="imgs/tel07.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Honor 200</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 7 Gen 3</span>
+                <span><i class="fa-solid fa-memory"></i> 256 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 50 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-white"></span>
+                  <span class="dot dot-emerald"></span>
+                  <span class="dot dot-black"></span>
+                </div>
+                <strong class="price num">6 400 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-7" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Honor 200" data-price="6400000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="infinix" data-name="Infinix GT 20 Pro" data-price="3600000" data-order="8">
+            <div class="phone-shot">
+              <span class="brand-chip">Infinix</span>
+              <img src="imgs/tel08.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Infinix GT 20 Pro</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> D8200</span>
+                <span><i class="fa-solid fa-memory"></i> 256 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 108 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-blue"></span>
+                  <span class="dot dot-silver"></span>
+                  <span class="dot dot-crimson"></span>
+                </div>
+                <strong class="price num">3 600 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-8" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Infinix GT 20 Pro" data-price="3600000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="apple" data-name="iPhone 15 Pro Max" data-price="17200000" data-order="9">
+            <div class="phone-shot">
+              <span class="brand-chip">Apple</span>
+              <img src="imgs/tel09.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>iPhone 15 Pro Max</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> A17 Pro</span>
+                <span><i class="fa-solid fa-memory"></i> 512 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 48 MP 5x</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-titanium"></span>
+                  <span class="dot dot-black"></span>
+                  <span class="dot dot-white"></span>
+                </div>
+                <strong class="price num">17 200 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-1" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="iPhone 15 Pro Max" data-price="17200000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="samsung" data-name="Galaxy S24+" data-price="13400000" data-order="10">
+            <div class="phone-shot">
+              <span class="brand-chip">Samsung</span>
+              <img src="imgs/tel10.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Galaxy S24+</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 8 Gen 3</span>
+                <span><i class="fa-solid fa-memory"></i> 256 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 50 MP</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-violet"></span>
+                  <span class="dot dot-black"></span>
+                  <span class="dot dot-silver"></span>
+                </div>
+                <strong class="price num">13 400 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-3" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Galaxy S24+" data-price="13400000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="xiaomi" data-name="Xiaomi 14 Ultra" data-price="15800000" data-order="11">
+            <div class="phone-shot">
+              <span class="brand-chip">Xiaomi</span>
+              <img src="imgs/tel11.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Xiaomi 14 Ultra</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 8 Gen 3</span>
+                <span><i class="fa-solid fa-memory"></i> 512 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 50 MP Quad</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-black"></span>
+                  <span class="dot dot-white"></span>
+                  <span class="dot dot-blue"></span>
+                </div>
+                <strong class="price num">15 800 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-5" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Xiaomi 14 Ultra" data-price="15800000">Savatga</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card glass" data-type="honor" data-name="Honor 200 Pro" data-price="8500000" data-order="12">
+            <div class="phone-shot">
+              <span class="brand-chip">Honor</span>
+              <img src="imgs/tel12.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="phone-body">
+              <h3>Honor 200 Pro</h3>
+              <div class="spec-chips">
+                <span><i class="fa-solid fa-microchip"></i> 8s Gen 3</span>
+                <span><i class="fa-solid fa-memory"></i> 512 GB</span>
+                <span><i class="fa-solid fa-camera"></i> 50 MP H9000</span>
+              </div>
+              <div class="card-meta">
+                <div class="color-dots">
+                  <span class="dot dot-emerald"></span>
+                  <span class="dot dot-white"></span>
+                  <span class="dot dot-black"></span>
+                </div>
+                <strong class="price num">8 500 000 so'm</strong>
+              </div>
+              <div class="card-actions">
+                <a href="#oyna-7" class="btn btn-outline">Batafsil</a>
+                <button class="btn btn-primary" onclick="addProduct(this)" data-name="Honor 200 Pro" data-price="8500000">Savatga</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p id="emptyText" class="empty-text" style="display:none">So'rov bo'yicha smartfon topilmadi.</p>
+      </div>
+    </section>
+
+    <section id="taqqoslash" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">03 / Taqqoslash</span>
+          <h2 class="section-title">Flagmanlar <span class="text-grad">solishtirmasi</span></h2>
+          <p class="section-desc">Asosiy texnik ko'rsatkichlarni bir jadvalda taqqoslab, o'zingizga mos modelni tanlang.</p>
+        </div>
+
+        <div class="table-wrap glass">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Ko'rsatkich</th>
+                <th>iPhone 15 Pro</th>
+                <th>Galaxy S24 Ultra</th>
+                <th>Xiaomi 14</th>
+                <th>Honor 200 Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="fa-solid fa-expand"></i> Displey</td>
+                <td>6.1" OLED 120Hz</td>
+                <td>6.8" AMOLED 120Hz</td>
+                <td>6.36" LTPO 120Hz</td>
+                <td>6.78" OLED 120Hz</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-microchip"></i> Protsessor</td>
+                <td>Apple A17 Pro</td>
+                <td>Snapdragon 8 Gen 3</td>
+                <td>Snapdragon 8 Gen 3</td>
+                <td>Snapdragon 8s Gen 3</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-camera"></i> Kamera</td>
+                <td>48 MP ProRAW</td>
+                <td>200 MP + 5x Zoom</td>
+                <td>50 MP Leica</td>
+                <td>50 MP Harcourt</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-battery-full"></i> Batareya</td>
+                <td>3274 mAh</td>
+                <td>5000 mAh</td>
+                <td>4610 mAh</td>
+                <td>5200 mAh</td>
+              </tr>
+              <tr>
+                <td><i class="fa-solid fa-droplet"></i> Himoya</td>
+                <td class="check-yes"><i class="fa-solid fa-circle-check"></i> IP68</td>
+                <td class="check-yes"><i class="fa-solid fa-circle-check"></i> IP68</td>
+                <td class="check-yes"><i class="fa-solid fa-circle-check"></i> IP68</td>
+                <td class="check-no"><i class="fa-solid fa-circle-minus"></i> IP65</td>
+              </tr>
+              <tr class="price-row">
+                <td><i class="fa-solid fa-tag"></i> Narxi</td>
+                <td class="num">14 500 000 so'm</td>
+                <td class="num">16 900 000 so'm</td>
+                <td class="num">11 200 000 so'm</td>
+                <td class="num">8 500 000 so'm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="aksessuarlar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">04 / Qo'shimcha qurilmalar</span>
+          <h2 class="section-title">Original <span class="text-outline">aksessuarlar</span></h2>
+          <p class="section-desc">Smartfoningiz imkoniyatlarini kengaytiruvchi zaryadlagich, quloqchin, soat va himoya vositalari.</p>
+        </div>
+      </div>
+
+      <div class="acc-marquee">
+        <div class="acc-track">
+          <div class="acc-group">
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>65W GaN Tez Zaryadlagich</h3>
+              <p>USB-C Power Delivery texnologiyasi bilan 30 daqiqada 70% quvvat.</p>
+              <strong class="price num">340 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="65W GaN Tez Zaryadlagich" data-price="340000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-headphones"></i></div>
+              <h3>Pixora Buds Pro ANC</h3>
+              <p>Faol shovqinni bostirish va 32 soatgacha avtonom ishlash vaqti.</p>
+              <strong class="price num">890 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Pixora Buds Pro ANC" data-price="890000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-clock"></i></div>
+              <h3>Smart Watch Ultra 2</h3>
+              <p>AMOLED ekran, yurak urishi sensori va 10 kunlik batareya quvvati.</p>
+              <strong class="price num">1 450 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Smart Watch Ultra 2" data-price="1450000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-battery-three-quarters"></i></div>
+              <h3>MagSafe PowerBank 10000</h3>
+              <p>Magnitli simsiz quvvatlash va alyuminiy yupqa korpus.</p>
+              <strong class="price num">520 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="MagSafe PowerBank 10000" data-price="520000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-shield"></i></div>
+              <h3>3D Safir Himoya Oynasi</h3>
+              <p>Tirnalishga chidamli oleofob qoplamali to'liq ekran himoyasi.</p>
+              <strong class="price num">120 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="3D Safir Himoya Oynasi" data-price="120000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-mobile"></i></div>
+              <h3>Aramid Karbon G'ilof</h3>
+              <p>O'ta yengil va zarbadan himoyalovchi MagSafe halqali g'ilof.</p>
+              <strong class="price num">260 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Aramid Karbon G'ilof" data-price="260000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-car"></i></div>
+              <h3>Avto Magnit Tutqich 15W</h3>
+              <p>Avtomobil havo panjarasiga o'rnatiluvchi tez simsiz quvvatlagich.</p>
+              <strong class="price num">310 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Avto Magnit Tutqich 15W" data-price="310000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-plug"></i></div>
+              <h3>Braided USB-C Kabel 100W</h3>
+              <p>2 metrlik mustahkam to'qilgan tezkor ma'lumot va quvvat kabeli.</p>
+              <strong class="price num">140 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Braided USB-C Kabel 100W" data-price="140000">Savatga qo'shish</button>
+            </article>
+          </div>
+
+          <div class="acc-group" aria-hidden="true">
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>65W GaN Tez Zaryadlagich</h3>
+              <p>USB-C Power Delivery texnologiyasi bilan 30 daqiqada 70% quvvat.</p>
+              <strong class="price num">340 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="65W GaN Tez Zaryadlagich" data-price="340000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-headphones"></i></div>
+              <h3>Pixora Buds Pro ANC</h3>
+              <p>Faol shovqinni bostirish va 32 soatgacha avtonom ishlash vaqti.</p>
+              <strong class="price num">890 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Pixora Buds Pro ANC" data-price="890000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-clock"></i></div>
+              <h3>Smart Watch Ultra 2</h3>
+              <p>AMOLED ekran, yurak urishi sensori va 10 kunlik batareya quvvati.</p>
+              <strong class="price num">1 450 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Smart Watch Ultra 2" data-price="1450000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-battery-three-quarters"></i></div>
+              <h3>MagSafe PowerBank 10000</h3>
+              <p>Magnitli simsiz quvvatlash va alyuminiy yupqa korpus.</p>
+              <strong class="price num">520 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="MagSafe PowerBank 10000" data-price="520000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-shield"></i></div>
+              <h3>3D Safir Himoya Oynasi</h3>
+              <p>Tirnalishga chidamli oleofob qoplamali to'liq ekran himoyasi.</p>
+              <strong class="price num">120 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="3D Safir Himoya Oynasi" data-price="120000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-mobile"></i></div>
+              <h3>Aramid Karbon G'ilof</h3>
+              <p>O'ta yengil va zarbadan himoyalovchi MagSafe halqali g'ilof.</p>
+              <strong class="price num">260 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Aramid Karbon G'ilof" data-price="260000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-car"></i></div>
+              <h3>Avto Magnit Tutqich 15W</h3>
+              <p>Avtomobil havo panjarasiga o'rnatiluvchi tez simsiz quvvatlagich.</p>
+              <strong class="price num">310 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Avto Magnit Tutqich 15W" data-price="310000">Savatga qo'shish</button>
+            </article>
+
+            <article class="acc-card glass">
+              <div class="acc-icon"><i class="fa-solid fa-plug"></i></div>
+              <h3>Braided USB-C Kabel 100W</h3>
+              <p>2 metrlik mustahkam to'qilgan tezkor ma'lumot va quvvat kabeli.</p>
+              <strong class="price num">140 000 so'm</strong>
+              <button class="btn btn-primary" onclick="addProduct(this)" data-name="Braided USB-C Kabel 100W" data-price="140000">Savatga qo'shish</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="xizmatlar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">05 / Xizmatlar</span>
+          <h2 class="section-title">Qo'shimcha <span class="text-grad">imkoniyatlar</span></h2>
+          <p class="section-desc">Xarid jarayonidan keyin ham qurilmangizni to'liq sozlash va qo'llab-quvvatlash xizmatlari.</p>
+        </div>
+
+        <div class="services-list">
+          <div class="service-row glass">
+            <span class="service-num">01</span>
+            <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+            <div class="service-info">
+              <h3>Ma'lumotlarni to'liq ko'chirish</h3>
+              <p>Eski telefondagi barcha rasm, kontakt va ilovalarni xavfsiz tarzda yangi qurilmaga o'tkazish.</p>
+            </div>
+            <span class="service-chip">Bepul</span>
+          </div>
+
+          <div class="service-row glass">
+            <span class="service-num">02</span>
+            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="service-info">
+              <h3>Rasmiy kafolat va servis</h3>
+              <p>12 oy davomida zavod nuqsonlari bo'yicha bepul diagnostika va tezkor xizmat ko'rsatish.</p>
+            </div>
+            <span class="service-chip">12 oy</span>
+          </div>
+
+          <div class="service-row glass">
+            <span class="service-num">03</span>
+            <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="service-info">
+              <h3>Ekspress kuryer yetkazib berish</h3>
+              <p>Buyurtmangizni shahar ichida 2 soat ichida eshigingizgacha xavfsiz yetkazib beramiz.</p>
+            </div>
+            <span class="service-chip">2 soat</span>
+          </div>
+
+          <div class="service-row glass">
+            <span class="service-num">04</span>
+            <div class="service-icon"><i class="fa-solid fa-sim-card"></i></div>
+            <div class="service-info">
+              <h3>IMEI ro'yxatdan o'tkazish</h3>
+              <p>Barcha qurilmalar UzIMEI tizimida rasman ro'yxatdan o'tgan holda taqdim etiladi.</p>
+            </div>
+            <span class="service-chip">Tasdiqlangan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="almashtirish" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">06 / Trade-In</span>
+          <h2 class="section-title">Eski telefonni <span class="text-grad">almashtiring</span></h2>
+          <p class="section-desc">Qurilmangiz ma'lumotlarini yuboring, 15 daqiqa ichida baholab yangi modelga chegirma taqdim etamiz.</p>
+        </div>
+
+        <div class="trade-grid">
+          <form class="trade-form glass" onsubmit="event.preventDefault(); showMessage('Arizangiz qabul qilindi, 15 daqiqa ichida bog\'lanamiz', 'success'); this.reset();">
+            <div class="form-row">
+              <div class="field">
+                <label for="userName">Ismingiz</label>
+                <input id="userName" type="text" placeholder="Ismingizni kiriting" required>
+              </div>
+              <div class="field">
+                <label for="userPhone">Telefon raqamingiz</label>
+                <input id="userPhone" type="tel" placeholder="+998 90 123 45 67" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="oldModel">Eski telefon modeli</label>
+              <input id="oldModel" type="text" placeholder="Masalan: iPhone 12 Pro" required>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="oldMemory">Xotira hajmi</label>
+                <select id="oldMemory" required>
+                  <option value="64 GB">64 GB</option>
+                  <option value="128 GB">128 GB</option>
+                  <option value="256 GB">256 GB</option>
+                  <option value="512 GB">512 GB</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="oldCondition">Qurilma holati</label>
+                <select id="oldCondition" required>
+                  <option value="A'lo">A'lo</option>
+                  <option value="Yaxshi">Yaxshi</option>
+                  <option value="O'rtacha">O'rtacha</option>
+                </select>
+              </div>
+            </div>
+            <label class="check-label">
+              <input type="checkbox" required>
+              <span>Ma'lumotlarimni qayta ishlash va bog'lanishga roziman</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Baholashni so'rash</button>
+          </form>
+
+          <div class="trade-benefits">
+            <div class="benefit-card glass">
+              <div class="benefit-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h3>Tez baholash</h3>
+                <p>Arizangiz yuborilgandan so'ng 15 daqiqa ichida taxminiy qiymat ma'lum qilinadi.</p>
+              </div>
+            </div>
+            <div class="benefit-card glass">
+              <div class="benefit-icon"><i class="fa-solid fa-star"></i></div>
+              <div>
+                <h3>Adolatli narx</h3>
+                <p>Bozor qiymati va qurilmaning haqiqiy texnik holatiga asoslangan shaffof hisob-kitob.</p>
+              </div>
+            </div>
+            <div class="benefit-card glass">
+              <div class="benefit-icon"><i class="fa-solid fa-rotate"></i></div>
+              <div>
+                <h3>Yangi telefonga chegirma</h3>
+                <p>Eski smartfon summasi tanlangan yangi model narxidan darhol chegirib tashlanadi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fikrlar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">07 / Fikrlar</span>
+          <h2 class="section-title">Mijozlar <span class="text-outline">tajribasi</span></h2>
+          <p class="section-desc">Bizdan smartfon xarid qilgan va almashtirish xizmatidan foydalangan xaridorlar fikri.</p>
+        </div>
+      </div>
+
+      <div class="reviews-marquee">
+        <div class="reviews-track">
+          <article class="review-card glass">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Sardor Karimov</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>iPhone 15 Pro oldim, muddatli to'lov oyligini savatda oldindan ko'rib chiqish juda qulay ekan.</p>
+          </article>
+
+          <article class="review-card glass">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Madina Rustamova</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Eski telefonimni topshirib Galaxy S24 Ultra modelini chegirma bilan oldim. Baholash tez o'tdi.</p>
+          </article>
+
+          <article class="review-card glass">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Jahongir Alimov</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Taqqoslash jadvali orqali Xiaomi 14 va boshqa modellarni solishtirib, to'g'ri qaror qildim.</p>
+          </article>
+
+          <article class="review-card glass">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Nilufar Tursunova</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Tez zaryadlagich va himoya oynasini ham birga buyurtma qildim, 2 soatda yetkazib berishdi.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Sardor Karimov</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>iPhone 15 Pro oldim, muddatli to'lov oyligini savatda oldindan ko'rib chiqish juda qulay ekan.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Madina Rustamova</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Eski telefonimni topshirib Galaxy S24 Ultra modelini chegirma bilan oldim. Baholash tez o'tdi.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Jahongir Alimov</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Taqqoslash jadvali orqali Xiaomi 14 va boshqa modellarni solishtirib, to'g'ri qaror qildim.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Nilufar Tursunova</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Tez zaryadlagich va himoya oynasini ham birga buyurtma qildim, 2 soatda yetkazib berishdi.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam01.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Sardor Karimov</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>iPhone 15 Pro oldim, muddatli to'lov oyligini savatda oldindan ko'rib chiqish juda qulay ekan.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam02.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Madina Rustamova</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Eski telefonimni topshirib Galaxy S24 Ultra modelini chegirma bilan oldim. Baholash tez o'tdi.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam03.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Jahongir Alimov</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Taqqoslash jadvali orqali Xiaomi 14 va boshqa modellarni solishtirib, to'g'ri qaror qildim.</p>
+          </article>
+
+          <article class="review-card glass" aria-hidden="true">
+            <div class="review-head">
+              <span class="avatar-wrap"><img class="avatar" src="imgs/odam04.jpg" alt="rasm" loading="lazy" onerror="this.remove()"></span>
+              <div>
+                <h3>Nilufar Tursunova</h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Tez zaryadlagich va himoya oynasini ham birga buyurtma qildim, 2 soatda yetkazib berishdi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="aloqa" class="section last-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill">08 / Aloqa va Savollar</span>
+          <h2 class="section-title">Bog'lanish va <span class="text-grad">javoblar</span></h2>
+          <p class="section-desc">Do'kon manzili, ish vaqti va ko'p beriladigan savollarga batafsil ma'lumot.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards">
+            <div class="contact-card glass">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <h3>Telefon</h3>
+                <p class="num">+998 71 200 45 90</p>
+              </div>
+            </div>
+            <div class="contact-card glass">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <h3>Email</h3>
+                <p>info@pixora.uz</p>
+              </div>
+            </div>
+            <div class="contact-card glass">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <h3>Manzil</h3>
+                <p>Toshkent shahri, Amir Temur shoh ko'chasi, 42-uy</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Toshkent+Amir+Temur+shoh+kochasi+42" target="_blank" rel="noopener" class="map-link">Xaritada ochish</a>
+              </div>
+            </div>
+            <div class="contact-card glass">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <h3>Ish vaqti</h3>
+                <p>Har kuni: 09:00 dan 21:00 gacha</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details name="faq" class="faq-item glass" open>
+              <summary>
+                <span>Kafolat muddati qancha va nimalarni qamrab oladi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p>Barcha yangi smartfonlarga 12 oylik rasmiy kafolat beriladi. Zavod nuqsonlari aniqlangan taqdirda bepul ta'mirlash yoki almashtirish amalga oshiriladi.</p>
+            </details>
+
+            <details name="faq" class="faq-item glass">
+              <summary>
+                <span>Muddatli to'lov hisob-kitobi qanday ishlaydi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p>Savat panelida 3, 6 yoki 12 oyni tanlasangiz, umumiy summa tanlangan oylar soniga bo'linib, taxminiy oylik to'lov ko'rsatiladi.</p>
+            </details>
+
+            <details name="faq" class="faq-item glass">
+              <summary>
+                <span>Eski telefonni almashtirish uchun nimalar kerak?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p>Qurilma ishchi holatda bo'lishi va shaxsni tasdiqlovchi hujjat bo'lishi kifoya. Qutisi bo'lsa baholash qiymati yanada yuqori bo'ladi.</p>
+            </details>
+
+            <details name="faq" class="faq-item glass">
+              <summary>
+                <span>Yetkazib berish xizmati qancha vaqt oladi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p>Toshkent shahri bo'ylab buyurtmalar 2 soat ichida, boshqa hududlarga esa 24 soat ichida kuryer orqali yetkaziladi.</p>
+            </details>
+
+            <details name="faq" class="faq-item glass">
+              <summary>
+                <span>Xarid qilingan aksessuarlarni almashtirish mumkinmi?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <p>Qadoq buzilmagan va foydalanilmagan aksessuarlarni xarid kunidan boshlab 7 kun ichida almashtirib olishingiz mumkin.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="oyna-1" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel01.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>iPhone 15 Pro</h3>
+          <strong class="price num">14 500 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.1" Super Retina XDR 120Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Apple A17 Pro</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 8 GB / 256 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 48 MP Pro tizimi</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 3274 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-titanium"></span>
+            <span class="dot dot-blue"></span>
+            <span class="dot dot-black"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="iPhone 15 Pro" data-price="14500000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-2" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel02.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>iPhone 14</h3>
+          <strong class="price num">9 800 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.1" Super Retina XDR OLED</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Apple A15 Bionic</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 6 GB / 128 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 12 MP + 12 MP</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 3279 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-sky"></span>
+            <span class="dot dot-purple"></span>
+            <span class="dot dot-white"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="iPhone 14" data-price="9800000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-3" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel03.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>Galaxy S24 Ultra</h3>
+          <strong class="price num">16 900 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.8" Dynamic AMOLED 2X 120Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Snapdragon 8 Gen 3</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 12 GB / 512 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 200 MP Quad Tele</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 5000 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-gray"></span>
+            <span class="dot dot-black"></span>
+            <span class="dot dot-violet"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="Galaxy S24 Ultra" data-price="16900000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-4" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel04.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>Galaxy A55</h3>
+          <strong class="price num">5 200 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.6" Super AMOLED 120Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Exynos 1480</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 8 GB / 256 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 50 MP OIS</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 5000 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-ice"></span>
+            <span class="dot dot-navy"></span>
+            <span class="dot dot-lilac"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="Galaxy A55" data-price="5200000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-5" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel05.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>Xiaomi 14</h3>
+          <strong class="price num">11 200 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.36" LTPO OLED 120Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Snapdragon 8 Gen 3</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 12 GB / 512 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 50 MP Leica Summilux</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 4610 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-black"></span>
+            <span class="dot dot-white"></span>
+            <span class="dot dot-mint"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="Xiaomi 14" data-price="11200000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-6" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel06.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>Redmi Note 13 Pro</h3>
+          <strong class="price num">3 900 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.67" AMOLED 120Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Snapdragon 7s Gen 2</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 8 GB / 256 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 200 MP OIS</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 5100 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-black"></span>
+            <span class="dot dot-purple"></span>
+            <span class="dot dot-teal"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="Redmi Note 13 Pro" data-price="3900000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-7" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel07.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>Honor 200</h3>
+          <strong class="price num">6 400 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.7" OLED 120Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Snapdragon 7 Gen 3</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 12 GB / 256 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 50 MP Studio Portrait</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 5200 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-white"></span>
+            <span class="dot dot-emerald"></span>
+            <span class="dot dot-black"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="Honor 200" data-price="6400000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="oyna-8" class="modal">
+    <div class="modal-box glass">
+      <a href="#close" class="modal-close" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-grid">
+        <div class="phone-shot modal-shot">
+          <img src="imgs/tel08.jpg" alt="rasm" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="modal-info">
+          <h3>Infinix GT 20 Pro</h3>
+          <strong class="price num">3 600 000 so'm</strong>
+          <ul class="modal-specs">
+            <li><i class="fa-solid fa-expand"></i> Ekran: 6.78" AMOLED 144Hz</li>
+            <li><i class="fa-solid fa-microchip"></i> Protsessor: Dimensity 8200 Ultimate</li>
+            <li><i class="fa-solid fa-memory"></i> Xotira: 12 GB / 256 GB</li>
+            <li><i class="fa-solid fa-camera"></i> Asosiy kamera: 108 MP OIS</li>
+            <li><i class="fa-solid fa-battery-full"></i> Batareya: 5000 mAh</li>
+          </ul>
+          <div class="color-dots">
+            <span class="dot dot-blue"></span>
+            <span class="dot dot-silver"></span>
+            <span class="dot dot-crimson"></span>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct(this)" data-name="Infinix GT 20 Pro" data-price="3600000">Savatga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="cart" class="cart-panel glass">
+    <div class="cart-head">
+      <h2>Savat</h2>
+      <button class="close-btn" onclick="toggleMenu('cart')" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cartList"></div>
+    <div class="cart-footer">
+      <div class="pay-tabs">
+        <button type="button" id="cashBtn" class="pay-tab active" onclick="setPayType('cash')">Naqd (hammasini)</button>
+        <button type="button" id="partBtn" class="pay-tab" onclick="setPayType('part')">Bo'lib to'lash</button>
+      </div>
+      <div class="cart-row">
+        <span>Jami:</span>
+        <strong id="cartTotal" class="num">0 so'm</strong>
+      </div>
+      <div id="installmentBox" class="installment-box" style="display:none">
+        <div class="installment-top">
+          <span>Muddatli to'lov hisob-kitobi:</span>
+          <select id="monthSelect" onchange="setMonths(this.value)" aria-label="Muddat">
+            <option value="3">3 oy</option>
+            <option value="6">6 oy</option>
+            <option value="12">12 oy</option>
+          </select>
+        </div>
+        <div class="cart-row">
+          <span>Oyiga:</span>
+          <strong id="cartMonthly" class="num">0 so'm / oy</strong>
+        </div>
+        <p class="installment-note">Bu faqat hisob-kitob, onlayn to'lov emas.</p>
+      </div>
+      <p id="cashNote" class="installment-note">To'liq summa buyurtma yetkazilganda naqd yoki karta orqali to'lanadi.</p>
+      <div class="cart-btns">
+        <button class="btn btn-outline" onclick="clearCart()">Savatni tozalash</button>
+        <button class="btn btn-primary" onclick="orderNow()">Buyurtma berish</button>
+      </div>
+    </div>
+  </aside>
+  <div id="overlay" onclick="toggleMenu('cart')"></div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#hero" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+          <span class="logo-text">Pixora</span>
+        </a>
+        <p class="footer-about">Pixora — zamonaviy smartfonlar, original aksessuarlar, texnik taqqoslash va qulay almashtirish xizmatlari markazi.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.telegram.com/" aria-label="Telegram" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigatsiya</h3>
+        <ul class="footer-links">
+          <li><a href="#telefonlar">Telefonlar</a></li>
+          <li><a href="#taqqoslash">Taqqoslash</a></li>
+          <li><a href="#aksessuarlar">Aksessuarlar</a></li>
+          <li><a href="#xizmatlar">Xizmatlar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Yordam</h3>
+        <ul class="footer-links">
+          <li><a href="#almashtirish">Eski telefonni almashtirish</a></li>
+          <li><a href="#fikrlar">Mijozlar fikri</a></li>
+          <li><a href="#aloqa">Ko'p beriladigan savollar</a></li>
+          <li><a href="#aloqa">Kafolat shartlari</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Aloqa</h3>
+        <ul class="footer-links">
+          <li><i class="fa-solid fa-phone"></i> <span class="num">+998 20 020 50 68</span></li>
+          <li><i class="fa-solid fa-envelope"></i> info@pixora.uz</li>
+          <li><i class="fa-solid fa-location-dot"></i> Namangan, Navoiy ko'chasi 4</li>
+          <li><i class="fa-solid fa-clock"></i> 09:00 - 21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>2026 Pixora. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <button id="topBtn" onclick="scrollToTop()" aria-label="Tepaga"><i class="fa-solid fa-arrow-up"></i></button>
+  <div id="notes"></div>
+  <script src="main.js"></script>
+</body>
+</html>
