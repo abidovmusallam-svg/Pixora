@@ -221,3 +221,72 @@ function orderNow() {
   toggleMenu("cart");
   showMessage(msg, "success");
 }
+function applyTheme(theme) {
+  var isDark = theme === "dark";
+  document.documentElement.classList.toggle("dark", isDark);
+  var icon = document.getElementById("themeIcon");
+  if (icon) {
+    icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  }
+}
+
+function toggleTheme() {
+  var next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem("pixoraTheme", next);
+  } catch (e) {
+    return;
+  }
+}
+
+function loadTheme() {
+  try {
+    var saved = localStorage.getItem("pixoraTheme") || "light";
+    applyTheme(saved);
+  } catch (e) {
+    return;
+  }
+}
+function initScrollDraw() {
+  var heads = document.querySelectorAll(".section-head");
+  var items = document.querySelectorAll(
+    ".phone-card, .table-wrap, .service-row, .trade-form, .benefit-card, .contact-card, .faq-item"
+  );
+
+  for (var i = 0; i < items.length; i++) {
+    items[i].classList.add("scroll-draw");
+    items[i].style.setProperty("--delay", (i % 4) * 90 + "ms");
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    for (var j = 0; j < heads.length; j++) {
+      heads[j].classList.add("drawn");
+    }
+    for (var k = 0; k < items.length; k++) {
+      items[k].classList.add("drawn");
+    }
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      for (var m = 0; m < entries.length; m++) {
+        if (entries[m].isIntersecting) {
+          entries[m].target.classList.add("drawn");
+          observer.unobserve(entries[m].target);
+        }
+      }
+    },
+    { threshold: 0.12 }
+  );
+
+  for (var n = 0; n < heads.length; n++) {
+    observer.observe(heads[n]);
+  }
+  for (var p = 0; p < items.length; p++) {
+    observer.observe(items[p]);
+  }
+}
+
+initScrollDraw();

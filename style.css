@@ -25,7 +25,41 @@
   --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.12);
 }
+body.dark {
+  --bg: #0b1120;
+  --panel: #111827;
+  --panel-2: #1e293b;
+  --line: rgba(248, 250, 252, 0.12);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-2: #06b6d4;
+  --glass-bg: rgba(17, 24, 39, 0.78);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
 
+body.dark .hero-section {
+  background: linear-gradient(135deg, #0b1120, #172554);
+}
+
+body.dark .hero-section::after {
+  background: linear-gradient(90deg, rgba(11, 17, 32, 0.94) 0%, rgba(11, 17, 32, 0.78) 54%, rgba(11, 17, 32, 0.35) 100%);
+}
+
+body.dark .phone-shot {
+  background: linear-gradient(145deg, #e2e8f0, #ffffff);
+}
+
+body.dark .compare-table tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.55);
+}
+
+@media (max-width: 860px) {
+  body.dark .hero-section::after {
+    background: rgba(11, 17, 32, 0.88);
+  }
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -399,6 +433,7 @@ h3,
   gap: 10px;
 }
 
+.theme-btn,
 .cart-btn,
 .burger-btn {
   border: 1px solid var(--line);
@@ -1190,7 +1225,48 @@ a:focus-visible {
   font-weight: 700;
   font-size: 0.85rem;
 }
+html.dark {
+  --bg: #0b1120;
+  --panel: #111827;
+  --panel-2: #1e293b;
+  --line: rgba(248, 250, 252, 0.12);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-2: #06b6d4;
+  --glass-bg: rgba(17, 24, 39, 0.78);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
 
+html.dark .bg-grid,
+html.dark #loader .half {
+  background-color: var(--bg);
+  background-image: linear-gradient(to right, rgba(248, 250, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.05) 1px, transparent 1px);
+}
+
+html.dark .hero-section {
+  background: linear-gradient(135deg, #0b1120, #172554);
+}
+
+html.dark .hero-section::after {
+  background: linear-gradient(90deg, rgba(11, 17, 32, 0.94) 0%, rgba(11, 17, 32, 0.78) 54%, rgba(11, 17, 32, 0.35) 100%);
+}
+
+html.dark .phone-shot {
+  background: linear-gradient(145deg, #e2e8f0, #ffffff);
+}
+
+html.dark .compare-table tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.55);
+}
+
+@media (max-width: 860px) {
+  html.dark .hero-section::after {
+    background: rgba(11, 17, 32, 0.88);
+  }
+}
 .trade-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -1875,7 +1951,56 @@ a:focus-visible {
     }
   }
 }
+#progressFill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gradient);
+  box-shadow: 0 0 12px var(--accent);
+  transition: width 0.14s ease-out;
+}
 
+.section-head {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--gradient);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-head.drawn::after {
+  width: 180px;
+}
+
+.scroll-draw {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+  transition-delay: var(--delay, 0ms);
+}
+
+.scroll-draw.drawn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.phone-card.drawn:hover,
+.benefit-card.drawn:hover {
+  transform: translateY(-8px);
+  transition-duration: 0.28s;
+  transition-delay: 0ms;
+}
 @media (max-height: 720px) {
   .hero-stats {
     display: none;
